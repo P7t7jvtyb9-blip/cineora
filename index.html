@@ -4,59 +4,487 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CINÉORA - Où regarder vos films ?</title>
+<meta name="theme-color" content="#090909">
+<title>CINÉORA — Le streaming, en un seul endroit</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#10121b;color:white;font-family:Arial,sans-serif}
-header{padding:25px 20px;background:#191c29;text-align:center}
-.logo{font-size:30px;font-weight:bold;letter-spacing:4px;color:#e8b65b}
-header p{color:#aaa;font-size:13px}
-main{max-width:850px;margin:auto;padding:25px 18px}
-h1{font-size:27px}
-.subtitle{color:#aaa}
-input{width:100%;padding:16px;border:1px solid #444;border-radius:10px;background:#202433;color:white;font-size:16px;margin:15px 0}
-h2{font-size:20px;margin-top:30px}
-.categories{display:flex;gap:10px;flex-wrap:wrap}
-.category{background:#242a3b;padding:10px 15px;border-radius:20px;color:#eee;font-size:13px}
-.card{background:#1d2230;border-radius:12px;padding:20px;margin-top:15px}
-.card h3{margin-top:0;color:#e8b65b}
-.card p{color:#bbb;font-size:14px}
-button{background:#e8b65b;color:#171717;border:0;border-radius:8px;padding:10px 15px;font-weight:bold;cursor:pointer}
-footer{text-align:center;color:#777;padding:35px;font-size:12px}
+:root {
+  --bg:#090909;
+  --panel:#151515;
+  --panel2:#202020;
+  --gold:#d8b45b;
+  --text:#f5f2eb;
+  --muted:#999;
+  --border:#292929;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+}
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(9,9,9,.96);
+  border-bottom:1px solid var(--border);
+  padding:15px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.logo {
+  color:var(--gold);
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+.logo span {color:white}
+.country {
+  background:var(--panel);
+  border:1px solid var(--border);
+  color:white;
+  padding:10px;
+  border-radius:8px;
+}
+.hero {
+  padding:65px 6% 45px;
+  text-align:center;
+  background:linear-gradient(180deg,#211b10,#090909);
+}
+.hero h1 {
+  font-size:clamp(32px,6vw,57px);
+  margin:0 0 15px;
+}
+.hero h1 span {color:var(--gold)}
+.hero p {color:#bbb;line-height:1.6}
+.search {
+  max-width:650px;
+  margin:28px auto 0;
+  display:flex;
+  gap:10px;
+}
+.search input {
+  flex:1;
+  min-width:0;
+  padding:16px;
+  border-radius:9px;
+  border:1px solid #444;
+  background:#171717;
+  color:white;
+  font-size:16px;
+}
+button {
+  cursor:pointer;
+  border:0;
+}
+.gold-btn {
+  background:var(--gold);
+  color:#111;
+  padding:14px 20px;
+  border-radius:8px;
+  font-weight:bold;
+}
+main {max-width:1250px;margin:auto;padding:35px 5%}
+.tabs,.filters {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:22px;
+}
+.tab,.filter {
+  background:var(--panel);
+  border:1px solid var(--border);
+  color:white;
+  padding:11px 18px;
+  border-radius:30px;
+}
+.tab.active,.filter.active {
+  background:var(--gold);
+  color:#111;
+  border-color:var(--gold);
+}
+.section-title {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:25px 0 18px;
+}
+.section-title h2 {font-size:23px}
+.section-title span {color:var(--gold);font-size:13px}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
+  gap:20px;
+}
+.movie {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:.2s;
+}
+.movie:hover {transform:translateY(-4px);border-color:var(--gold)}
+.poster {
+  height:230px;
+  background:linear-gradient(145deg,#393027,#111);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:15px;
+  font-size:21px;
+  font-weight:bold;
+  color:var(--gold);
+  position:relative;
+}
+.poster small {
+  position:absolute;
+  bottom:12px;
+  left:0;
+  right:0;
+  color:#ddd;
+  font-size:10px;
+  font-weight:normal;
+}
+.movie-info {padding:12px}
+.movie-info h3 {font-size:15px;margin:0 0 7px}
+.meta {color:var(--muted);font-size:12px}
+.rating {color:var(--gold);font-weight:bold;margin-top:9px}
+.platforms {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-top:10px;
+}
+.platform {
+  background:#292929;
+  padding:5px 7px;
+  font-size:10px;
+  border-radius:5px;
+  color:#eee;
+}
+.actions {
+  display:flex;
+  justify-content:space-between;
+  margin-top:12px;
+}
+.actions button {
+  background:transparent;
+  color:#bbb;
+  font-size:17px;
+  padding:3px;
+}
+.actions button.selected {color:var(--gold)}
+.empty {
+  color:var(--muted);
+  text-align:center;
+  padding:40px 10px;
+  grid-column:1/-1;
+}
+footer {
+  text-align:center;
+  color:#777;
+  border-top:1px solid var(--border);
+  padding:30px 15px;
+  font-size:12px;
+}
+footer strong {color:var(--gold)}
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:rgba(0,0,0,.85);
+  overflow:auto;
+  padding:20px;
+}
+.modal-content {
+  max-width:550px;
+  margin:35px auto;
+  background:#171717;
+  border:1px solid #444;
+  border-radius:15px;
+  padding:24px;
+  position:relative;
+}
+.close {
+  position:absolute;
+  top:15px;
+  right:18px;
+  background:none;
+  color:white;
+  font-size:27px;
+}
+.modal h2 {color:var(--gold);padding-right:30px}
+.modal p {color:#bbb;line-height:1.6}
+.modal select,.modal textarea,.modal input {
+  width:100%;
+  background:#252525;
+  color:white;
+  border:1px solid #444;
+  border-radius:8px;
+  padding:12px;
+  margin:8px 0;
+  font:inherit;
+}
+.modal textarea {min-height:90px;resize:vertical}
+.comment {
+  padding:10px;
+  background:#222;
+  border-radius:8px;
+  margin:8px 0;
+  color:#ddd;
+  font-size:13px;
+}
+@media(max-width:500px) {
+  header {padding:13px 4%}
+  .logo {font-size:20px;letter-spacing:2px}
+  .hero {padding:45px 5%}
+  .search {flex-direction:column}
+  .search button {width:100%}
+  main {padding:25px 4%}
+  .grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .poster {height:205px;font-size:17px}
+}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">CINÉORA</div>
-<p>Tous vos films. Toutes vos plateformes.</p>
+  <div class="logo">CINÉ<span>ORA</span></div>
+  <select class="country" id="country" aria-label="Choisir le pays">
+    <option value="France">🇫🇷 France</option>
+    <option value="Belgique">🇧🇪 Belgique</option>
+    <option value="Suisse">🇨🇭 Suisse</option>
+  </select>
 </header>
+
+<section class="hero">
+  <h1>Tout le streaming.<br><span>Un seul endroit.</span></h1>
+  <p>Découvre où regarder tes films et séries préférés.</p>
+  <div class="search">
+    <input id="search" type="search" placeholder="Rechercher un film ou une série..." />
+    <button class="gold-btn" onclick="render()">Rechercher</button>
+  </div>
+</section>
+
 <main>
-<h1>Trouvez où regarder vos films.</h1>
-<p class="subtitle">Recherchez un film et découvrez où le regarder.</p>
-<input id="search" type="search" placeholder="Rechercher un film...">
-<div class="categories">
-<span class="category">Action</span>
-<span class="category">Comédie</span>
-<span class="category">Thriller</span>
-<span class="category">Science-fiction</span>
-<span class="category">Drame</span>
-</div>
-<h2>Bienvenue sur CINÉORA</h2>
-<div id="results">
-<div class="card">
-<h3>Votre cinéma commence ici</h3>
-<p>Recherchez vos films préférés pour préparer votre prochaine séance.</p>
-</div>
-</div>
+  <div class="tabs">
+    <button class="tab active" data-type="Tous">Tout</button>
+    <button class="tab" data-type="Film">Films</button>
+    <button class="tab" data-type="Série">Séries</button>
+    <button class="tab" data-type="Favoris">❤️ Favoris</button>
+  </div>
+
+  <div class="section-title">
+    <h2>Explorer le catalogue</h2>
+    <span id="count"></span>
+  </div>
+
+  <div class="filters">
+    <button class="filter active" data-platform="Tous">Toutes les plateformes</button>
+    <button class="filter" data-platform="Netflix">Netflix</button>
+    <button class="filter" data-platform="Prime Video">Prime Video</button>
+    <button class="filter" data-platform="Disney+">Disney+</button>
+    <button class="filter" data-platform="Canal+">Canal+</button>
+  </div>
+
+  <div class="grid" id="catalogue"></div>
 </main>
-<footer>© 2026 CINÉORA - Votre univers cinéma</footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal()">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<footer>
+  <strong>CINÉORA</strong><br><br>
+  Le cinéma et le streaming réunis.<br>
+  Prototype — Version 1.0
+</footer>
+
 <script>
-document.getElementById('search').addEventListener('input',function(){
-const q=this.value.trim();
-document.getElementById('results').innerHTML=q?
-'<div class="card"><h3>'+q.replace(/[&<>"']/g,'')+'</h3><p>La recherche de disponibilités sera intégrée dans la prochaine version.</p></div>':
-'<div class="card"><h3>Votre cinéma commence ici</h3><p>Recherchez vos films préférés.</p></div>';
+const movies = [
+  {id:1,title:"Inception",year:2010,type:"Film",genre:"Science-fiction",rating:8.8,platforms:["Netflix","Prime Video"],description:"Un voleur spécialisé dans l'extraction de secrets doit accomplir une mission impossible : implanter une idée dans un esprit."},
+  {id:2,title:"Le Parrain",year:1972,type:"Film",genre:"Crime",rating:9.2,platforms:["Canal+"],description:"L'histoire d'une famille mafieuse italienne et de son puissant héritage."},
+  {id:3,title:"Interstellar",year:2014,type:"Film",genre:"Science-fiction",rating:8.7,platforms:["Prime Video","Canal+"],description:"Un groupe d'explorateurs part à la recherche d'un avenir pour l'humanité."},
+  {id:4,title:"Breaking Bad",year:2008,type:"Série",genre:"Drame",rating:9.5,platforms:["Netflix"],description:"Un professeur de chimie bascule dans le monde criminel."},
+  {id:5,title:"Stranger Things",year:2016,type:"Série",genre:"Fantastique",rating:8.7,platforms:["Netflix"],description:"Dans une petite ville, des événements surnaturels bouleversent le quotidien."},
+  {id:6,title:"The Mandalorian",year:2019,type:"Série",genre:"Science-fiction",rating:8.6,platforms:["Disney+"],description:"Un chasseur de primes traverse la galaxie dans l'univers Star Wars."},
+  {id:7,title:"Gladiator",year:2000,type:"Film",genre:"Action",rating:8.5,platforms:["Canal+","Prime Video"],description:"Un général romain cherche à venger sa famille et à restaurer son honneur."},
+  {id:8,title:"Peaky Blinders",year:2013,type:"Série",genre:"Crime",rating:8.8,platforms:["Netflix"],description:"Une famille criminelle impose son pouvoir dans l'Angleterre d'après-guerre."},
+  {id:9,title:"Avatar",year:2009,type:"Film",genre:"Aventure",rating:7.9,platforms:["Disney+"],description:"Un ancien marine découvre une planète extraordinaire et ses habitants."},
+  {id:10,title:"The Last of Us",year:2023,type:"Série",genre:"Drame",rating:8.7,platforms:["Canal+"],description:"Deux survivants traversent un monde bouleversé par une pandémie."}
+];
+
+let activeType="Tous";
+let activePlatform="Tous";
+let activeMovie=null;
+
+const getSaved = key => {
+  try {return JSON.parse(localStorage.getItem(key)) || []}
+  catch(e) {return []}
+};
+const save = (key,value) => localStorage.setItem(key,JSON.stringify(value));
+
+let favorites=getSaved("cineora-favorites");
+let likes=getSaved("cineora-likes");
+let dislikes=getSaved("cineora-dislikes");
+let comments=getSaved("cineora-comments");
+let userRatings=getSaved("cineora-ratings");
+
+function render(){
+  const query=document.getElementById("search").value.toLowerCase().trim();
+  const country=document.getElementById("country").value;
+
+  let filtered=movies.filter(m=>{
+    const matchQuery=m.title.toLowerCase().includes(query) ||
+      m.genre.toLowerCase().includes(query);
+    const matchType=activeType==="Tous" ||
+      (activeType==="Favoris" ? favorites.includes(m.id) : m.type===activeType);
+    const matchPlatform=activePlatform==="Tous" ||
+      m.platforms.includes(activePlatform);
+    return matchQuery && matchType && matchPlatform;
+  });
+
+  document.getElementById("count").textContent=filtered.length+" résultat(s)";
+
+  const catalogue=document.getElementById("catalogue");
+  if(!filtered.length){
+    catalogue.innerHTML='<div class="empty">Aucun résultat trouvé.<br>Essaie une autre recherche.</div>';
+    return;
+  }
+
+  catalogue.innerHTML=filtered.map(m=>`
+    <article class="movie" onclick="openMovie(${m.id})">
+      <div class="poster">
+        ${m.title}
+        <small>${m.type} • ${m.year}</small>
+      </div>
+      <div class="movie-info">
+        <h3>${m.title}</h3>
+        <div class="meta">${m.genre} • ${m.year}</div>
+        <div class="rating">★ ${m.rating}/10</div>
+        <div class="platforms">
+          ${m.platforms.map(p=>`<span class="platform">${p}</span>`).join("")}
+        </div>
+        <div class="actions">
+          <button class="${favorites.includes(m.id)?"selected":""}"
+            onclick="event.stopPropagation();toggleFavorite(${m.id})">♥</button>
+          <button onclick="event.stopPropagation();vote(${m.id},'like')">👍 ${likes.filter(x=>x===m.id).length}</button>
+          <button onclick="event.stopPropagation();vote(${m.id},'dislike')">👎</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function toggleFavorite(id){
+  favorites=favorites.includes(id)
+    ? favorites.filter(x=>x!==id)
+    : [...favorites,id];
+  save("cineora-favorites",favorites);
+  render();
+}
+
+function vote(id,type){
+  if(type==="like"){
+    likes=likes.includes(id)?likes.filter(x=>x!==id):[...likes,id];
+    save("cineora-likes",likes);
+  }else{
+    dislikes=dislikes.includes(id)?dislikes.filter(x=>x!==id):[...dislikes,id];
+    save("cineora-dislikes",dislikes);
+  }
+  render();
+}
+
+function openMovie(id){
+  activeMovie=movies.find(m=>m.id===id);
+  const movieComments=comments.filter(c=>c.id===id);
+  const userRating=userRatings.find(r=>r.id===id);
+
+  document.getElementById("modalBody").innerHTML=`
+    <h2>${activeMovie.title}</h2>
+    <p>${activeMovie.type} • ${activeMovie.year} • ${activeMovie.genre}</p>
+    <p>${activeMovie.description}</p>
+    <h3>Où regarder ?</h3>
+    <div class="platforms">
+      ${activeMovie.platforms.map(p=>`<span class="platform">${p}</span>`).join("")}
+    </div>
+    <p style="font-size:12px;color:#d8b45b">
+      Disponibilités de démonstration, à confirmer selon le pays.
+    </p>
+    <h3>Donner une note sur 10</h3>
+    <select id="ratingInput">
+      ${Array.from({length:11},(_,i)=>`<option value="${i}" ${userRating&&userRating.value===i?"selected":""}>${i}/10</option>`).join("")}
+    </select>
+    <button class="gold-btn" onclick="rateMovie()">Valider ma note</button>
+    <h3 style="margin-top:25px">Commentaires</h3>
+    <div id="commentsList">
+      ${movieComments.map(c=>`<div class="comment">${escapeHTML(c.text)}</div>`).join("") || '<p>Aucun commentaire pour le moment.</p>'}
+    </div>
+    <textarea id="commentInput" placeholder="Écris ton commentaire..."></textarea>
+    <button class="gold-btn" onclick="addComment()">Publier</button>
+  `;
+
+  document.getElementById("modal").style.display="block";
+}
+
+function escapeHTML(text){
+  return String(text).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function rateMovie(){
+  const value=Number(document.getElementById("ratingInput").value);
+  userRatings=userRatings.filter(r=>r.id!==activeMovie.id);
+  userRatings.push({id:activeMovie.id,value});
+  save("cineora-ratings",userRatings);
+  alert("Ta note a été enregistrée !");
+}
+
+function addComment(){
+  const field=document.getElementById("commentInput");
+  const text=field.value.trim();
+  if(!text)return;
+  comments.push({id:activeMovie.id,text});
+  save("cineora-comments",comments);
+  openMovie(activeMovie.id);
+}
+
+function closeModal(){
+  document.getElementById("modal").style.display="none";
+}
+
+document.querySelectorAll(".tab").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
+    activeType=button.dataset.type;
+    render();
+  });
 });
+
+document.querySelectorAll(".filter").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
+    activePlatform=button.dataset.platform;
+    render();
+  });
+});
+
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("country").addEventListener("change",render);
+
+render();
 </script>
 </body>
 </html>
